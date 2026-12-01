@@ -55,6 +55,4 @@ public class Produto {
         System.out.printf("Preço: %.2f", preco);
         System.out.printf("Quantidade: %d", qtd);
     }
-
-    public void
 }

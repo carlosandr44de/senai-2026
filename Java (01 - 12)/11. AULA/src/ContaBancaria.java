@@ -1,6 +1,8 @@
 // diferença da classe é a superlotação de código e distribui
+import java.util.Scanner;
+
 public class ContaBancaria {
-        
+
     Scanner sc = new Scanner(System.in);
 
     // atributos
@@ -10,21 +12,21 @@ public class ContaBancaria {
     double saldo;
     
     // construtor
-    public ContaBancaria(Strinf titular, int numeroAgencia, int numeroConta) {
+    public ContaBancaria(String titular, int numeroAgencia, int numeroConta) {
         this.titular = titular;
         this.numeroAgencia = numeroAgencia;
         this.numeroConta = numeroConta; 
         this.saldo = 0.0;
     }
 
-    public depositar(Scanner sc, double valor){
+    public void depositar(Scanner sc, double valor){
         if (valor <= 0) {
             System.out.println("Valor inválido para depósito");
             return;
         }
         else
         {
-            saldo += valor
+            saldo += valor;
         }
     }
     

@@ -9,8 +9,12 @@ public class Exercicio02 {
             new Aluno("Jackson", 9.5, 8.5)
         };
 
-        if () {
-            
+        System.out.println("Aprovados: ");
+
+        for (int i = 0; i < alunos.length; i++) {
+            if (alunos[i].calcularMedia() >= 7 ) {
+                System.out.println(alunos[i].getNome());
+            }
         }
     }
 }

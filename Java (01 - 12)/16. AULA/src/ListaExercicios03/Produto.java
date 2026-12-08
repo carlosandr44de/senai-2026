@@ -1,4 +1,4 @@
-package Exemplos;
+package ListaExercicios03;
 
 public class Produto {
 

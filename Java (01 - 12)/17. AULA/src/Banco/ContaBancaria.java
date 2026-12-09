@@ -1,4 +1,4 @@
-package Funcionario;
+package Banco;
 // diferença da classe é a superlotação de código e distribui
 import java.util.Scanner;
 

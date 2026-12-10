@@ -1,4 +1,4 @@
-package Funcionario;
+package ExercicioFuncionario;
 
 public class Gerente extends Funcionario {
 

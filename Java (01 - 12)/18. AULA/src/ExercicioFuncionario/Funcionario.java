@@ -1,4 +1,4 @@
-package Funcionario;
+package ExercicioFuncionario;
 
 public class Funcionario {
     
@@ -30,4 +30,8 @@ public class Funcionario {
         return salario;
     }
     
+    @Override
+    public String toString() {
+        return "Funcionario [nome=" + nome + ", cpf=" + cpf + ", salario=" + salario + "]";
+    }
 }

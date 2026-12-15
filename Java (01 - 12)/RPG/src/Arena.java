@@ -19,7 +19,7 @@ public class Arena {
         return -1;
     }
 
-    // Criação de personagem
+    // Criação de personagem na primeira posição vazia
     public void cadastrar(Personagem personagem) {
 
         if (buscar(personagem.getNome()) != -1) {
@@ -36,7 +36,7 @@ public class Arena {
         System.out.println("Arena cheia!");
     }
 
-    // 
+     // Lista todos os personagens cadastrados
     public void listar() {
         for (int i = 0; i < lugares.length; i++) {
             if (lugares[i] != null) {
@@ -45,7 +45,7 @@ public class Arena {
         }
     }
 
-    // Sistema de ataque
+ // Realiza ataque entre personagens
     public void atacar (String atacante, String alvo){
         int indiceAlvo = buscar(alvo);
         int indiceAtacante = buscar(atacante);
@@ -70,19 +70,27 @@ public class Arena {
             System.out.println("Alvo derrotado!");
         }
 
+          // Guarda a vida antes do ataque
         int vidaAntes = pAlvo.getVida();
+
+          // Calcula o dano
         int dano = pAtacante.calcularDano();
 
+         // Aplica o dano
         pAlvo.receberDano(dano);
+
+         // Calcula o dano realmente recebido
         int vidaDepois = pAlvo.getVida();
 
         int danoReal = vidaAntes - vidaDepois;
 
+          // Atualiza o dano total
         DanoTotal += danoReal;
 
         System.out.println(pAtacante.getNome()+ "ataca" +pAlvo.getNome());
         System.out.println("Esse ataque custou "+danoReal+" de vida!!");
 
+          // Verifica se o personagem foi derrotado
         if (vidaAntes > 0 && vidaDepois == 0) {    
             if (pAlvo instanceof Guerreiro) {
                 derrotadosGuerreiro++;
@@ -95,7 +103,7 @@ public class Arena {
         System.out.println("O inimigo chora sua derrota em sangue.");
     }
 
-    // Impressão de informações
+    // Relatório da arena
     public void relatorio() {
 
         int guerreiros = 0;

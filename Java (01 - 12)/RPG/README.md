@@ -1,5 +1,5 @@
 Alunos do grupo:
-Ester
+Esther
 Carlos
 Jefferson
 Allan

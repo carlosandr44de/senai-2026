@@ -1,8 +1,10 @@
+package personagem;
 public class Personagem {
 
     // Atributos
     private String nome;
     private int nivel, vida, vidaInicial, defesa;
+    private boolean congelado;
 
     // Construtor
     public Personagem(String nome, int nivel, int vidaInicial, int defesa) {
@@ -11,6 +13,7 @@ public class Personagem {
         this.vida = vidaInicial;
         this.vidaInicial = vidaInicial;
         this.defesa = defesa;
+        this.congelado = false;
     }
 
     // Getters
@@ -32,6 +35,15 @@ public class Personagem {
 
     public int getDefesa() {
         return defesa;
+    }
+    public boolean isCongelado() {
+        return congelado;
+    }
+    public void congelar() {
+        congelado = true;
+    }
+    public void descongelar() {
+        congelado = false;
     }
 
     public int calcularDano() {

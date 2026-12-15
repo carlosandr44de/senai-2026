@@ -1,9 +1,9 @@
 Alunos do grupo:
-Esther
-Carlos
-Jefferson
-Allan
-Pablo
+Esther,
+Carlos,
+Jefferson,
+Allan,
+Pablo.
 
 ## Getting Started
 

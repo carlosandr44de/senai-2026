@@ -1,12 +1,16 @@
 public class Arqueiro extends Personagem {
 
-    // Atributos 
+    // Atributo específico do arqueiro
     private int precisao;
 
-    public Arqueiro(String nome, int nivel, int precisao, int defesa) {
-        // Atributos no super e precisao 
-        super(nome, nivel, 50 + nivel * 10, nivel * 3 + precisao * 3);
+    // Vida inicial (50 + nivel * 10) e defesa (6) são fixas da classe Arqueiro 
+    public Arqueiro(String nome, int nivel, int precisao) {
+        super(nome, nivel, 50 + nivel * 10, 6);
         this.precisao = precisao;
+    }
+
+    public int getPrecisao() {
+        return precisao;
     }
 
     // Dano do ataque específico da classe
@@ -16,7 +20,8 @@ public class Arqueiro extends Personagem {
         return getNivel() * 3 + precisao * 3;
     }
 
-    public void exibir() {
-        System.out.println("\n--- ARQUEIRO ---");
-    }
+    @Override
+    public String toString() {
+        return "Arqueiro | " + super.toString() + " | Precisão: " + precisao;
+    }   
 }

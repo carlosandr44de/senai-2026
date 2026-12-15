@@ -1,19 +1,15 @@
-
-package personagem;
-
 public class Arena {
 
     // Atributos
     // O vetor "lugares" guarda os personagens
     private Personagem[] lugares = new Personagem[10];
     private int DanoTotal = 0;
-    private int derrotadosGuerreiro = 0, derrotadosMago = 0;
 
     // Métodos
+    // Lê o nome dos personagens em cada índice
     public int buscar(String nome) {
         for (int i = 0; i < lugares.length; i++) {
-
-            // se o índice for nulo ou se o nome tiver letras maiúsculas ou não, irá ser retornado o índice
+            // Ignora letras maiúsculas/minúsculas no índice do personagem
             if (lugares[i] != null && lugares[i].getNome().equalsIgnoreCase(nome)) {
                 return i;
             }
@@ -37,15 +33,15 @@ public class Arena {
                 return;
             }
         }
-
         System.out.println("Arena cheia!");
     }
 
-    //
+    // Faz uma impressão do vetor "lugares[]"
     public void listar() {
-        for (int i = 0; i < lugares.length; i++) {
-            if (lugares[i] != null) {
-                System.out.println(lugares[i]);
+        //for (int i = 0; i < lugares.length; i++) {
+        for (Personagem p : lugares) {
+            if (p != null) {
+                System.out.println(p);
             }
         }
     }
@@ -71,9 +67,9 @@ public class Arena {
         ((Xama) atacante).congelarInimigo(alvo);
     }
 
-    // Sistema de ataque
+    // Sistema de ataque (dano, vida)
     public void atacar(String atacante, String alvo) {
-
+        // Utiliza o método "buscar"
         int indiceAlvo = buscar(alvo);
         int indiceAtacante = buscar(atacante);
 
@@ -87,6 +83,7 @@ public class Arena {
             return;
         }
 
+        // Define quem ataca e quem apanha
         Personagem pAtacante = lugares[indiceAtacante];
         Personagem pAlvo = lugares[indiceAlvo];
 
@@ -102,16 +99,13 @@ public class Arena {
 
         // Verifica se o atacante está congelado
         if (pAtacante.isCongelado()) {
-
-            System.out.println(
-                pAtacante.getNome() + " está congelado e perdeu seu turno!"
-            );
-
+            System.out.println(pAtacante.getNome() + 
+                            " está congelado e perdeu seu turno!");
             pAtacante.descongelar();
-
             return;
         }
 
+        // Sistema de vida
         int vidaAntes = pAlvo.getVida();
         int dano = pAtacante.calcularDano();
 
@@ -124,48 +118,14 @@ public class Arena {
 
         System.out.println(pAtacante.getNome() + " ataca " + pAlvo.getNome());
         System.out.println("Esse ataque custou " + danoReal + " de vida!!");
-
-        if (vidaAntes > 0 && vidaDepois == 0) {
-
-            if (pAlvo instanceof Guerreiro) {
-                derrotadosGuerreiro++;
-            } else {
-                derrotadosMago++;
-            }
-        }
-
         System.out.println("O inimigo chora sua derrota em sangue.");
     }
 
     // Impressão de informações
     public void relatorio() {
 
-        int guerreiros = 0;
-        int magos = 0;
-
-        for (int i = 0; i < lugares.length; i++) {
-            if (lugares[i] != null) {
-                if (lugares[i] instanceof Guerreiro) {
-                    guerreiros++;
-                } else {
-                    magos++;
-                }
-            }
-        }
-
         System.out.println("\n===== RELATÓRIO DA ARENA =====");
-
-        System.out.println("Guerreiros cadastrados: " + guerreiros);
-        System.out.println("Magos cadastrados: " + magos);
-
         System.out.println("Dano total causado: " + DanoTotal);
-
-        System.out.println("Guerreiros derrotados: " +
-                           derrotadosGuerreiro);
-
-        System.out.println("Magos derrotados: " +
-                           derrotadosMago);
-
         System.out.println("==============================");
     }
 }

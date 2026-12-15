@@ -1,4 +1,3 @@
-package personagem;
 public class Xama extends Personagem {
 
     private int espirito;
@@ -28,10 +27,7 @@ public class Xama extends Personagem {
     @Override
     public String toString() {
 
-        return "Xama | " + getNome()
-                + " | Nível: " + getNivel()
-                + " | Vida: " + getVida()
-                + " | Defesa: " + getDefesa()
+        return "Xama | " + super.toString()
                 + " | Espírito: " + espirito;
     }
 }

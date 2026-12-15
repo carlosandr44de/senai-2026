@@ -1,7 +1,8 @@
 public class Guerreiro extends Personagem {
 
    private int forca;
-   
+
+   // Vida inicial (60 + nivel * 10) e defesa (8) são fixas da classe guerreiro
    public Guerreiro(String nome, int nivel, int forca){
       super(nome, nivel, 60 + nivel * 10, 8);
       this.forca = forca;
@@ -11,7 +12,9 @@ public class Guerreiro extends Personagem {
       return forca;
    }
 
-   // Dano do ataque específico da classe
+   // Dano do ataque específico da classe 
+   // É sobreescrito ao calcularDano() na classe personagem
+   // Contém mensagens específicas para cada ataque e o valor do dano
    @Override
    public int calcularDano() {
       System.out.println(getNome() + " ataca com braveza!");
@@ -20,7 +23,8 @@ public class Guerreiro extends Personagem {
 
    @Override
    public String toString() { 
-      return super.toString() +
+      return "Guerreiro | " + 
+      super.toString() +
       " | Força: " + forca;
    }
 }

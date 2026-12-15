@@ -1,7 +1,6 @@
-package personagem;
 public class Personagem {
 
-    // Atributos
+    // Atributos (privados)
     private String nome;
     private int nivel, vida, vidaInicial, defesa;
     private boolean congelado;
@@ -16,7 +15,7 @@ public class Personagem {
         this.congelado = false;
     }
 
-    // Getters
+    // Getters: permitem ler atributos privados de fora da classe
     public String getNome() {
         return nome;
     }
@@ -51,15 +50,18 @@ public class Personagem {
     }
 
     // Métodos
+    // Aplica o dano descontando a defesa
     public void receberDano(int dano) {
-
+        
     int danoReal = dano - defesa;
+
+        // Impede o valor do dano ser negativo
         if (danoReal < 0) {
         danoReal = 0;
         }
-        
         vida -= danoReal;
 
+        // Impede o valor da vida ser negativa
         if (vida < 0) { 
             vida = 0;
         }
@@ -67,12 +69,10 @@ public class Personagem {
 
     @Override
     public String toString() {
-
          return "Nome: " + nome +
                " | Nível: " + nivel +
-               " | Vida: " + vida +
-               "/" + vidaInicial +
-               " | Defesa: " + defesa;
+               " | Vida: " + vida + "/" + vidaInicial +
+               " | Defesa: " + defesa +
+               (congelado ? " | [CONGELADO]" : "");
     }
-
 }

@@ -14,7 +14,7 @@ public class RelatorioBatalha {
         int arqueirosDerrotados = 0;
 	int xamasDerrotados = 0;
 
-        System.out.println("===== RELATORIO DA BATALHA =====");
+        System.out.println("===== RESULTADO D =====");
 
         // Percorre todos os personagens
         for (int i = 0; i < personagens.size(); i++) {
@@ -43,7 +43,8 @@ public class RelatorioBatalha {
             }
         }
 
-        System.out.println("\n===== RESULTADO =====");
+	\\COLOCAR OS FATORES PRINCIPAIS, "COLOCAR OS INIMIGOS MORTOS SÓ", E ALTERAR OS TEXTOS PRA ALGO MELHOR
+        System.out.println("\n===== CONQUISTA DE BATALHA =====");
 
         System.out.println("Dano total causado: " + danoTotal);
 	
